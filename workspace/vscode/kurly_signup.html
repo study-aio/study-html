@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입 - 컬리</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+            background-color: #fff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 헤더 */
+        header {
+            border-bottom: 1px solid #f4f4f4;
+            padding: 20px 0;
+        }
+
+        .header-top {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 20px;
+            font-size: 12px;
+        }
+
+        .header-links a {
+            color: #333;
+            text-decoration: none;
+        }
+
+        .header-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #5f0080;
+            font-style: italic;
+            text-decoration: none;
+        }
+
+        .market-tabs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .market-tabs button {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .market-tabs button.active {
+            border-color: #5f0080;
+            color: #5f0080;
+        }
+
+        .search-bar {
+            flex: 1;
+            display: flex;
+            max-width: 400px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-right: none;
+        }
+
+        .search-bar button {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        /* 네비게이션 */
+        nav {
+            border-bottom: 1px solid #f4f4f4;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-container a {
+            color: #333;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* 메인 컨텐츠 */
+        .main-container {
+            max-width: 640px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .required-notice {
+            text-align: right;
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 40px;
+        }
+
+        /* 폼 스타일 */
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .required {
+            color: #5f0080;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #5f0080;
+        }
+
+        .input-with-button {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-with-button input {
+            flex: 1;
+        }
+
+        .input-with-button button {
+            padding: 12px 20px;
+            border: 1px solid #5f0080;
+            background: white;
+            color: #5f0080;
+            cursor: pointer;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .input-with-button button:hover {
+            background: #f9f9f9;
+        }
+
+        .email-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .email-group input {
+            flex: 1;
+        }
+
+        .email-group span {
+            font-size: 18px;
+        }
+
+        .email-group select {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        /* 라디오 버튼 그룹 */
+        .radio-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .radio-label input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* 생년월일 */
+        .birth-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .birth-group input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* 약관 동의 */
+        .terms-section {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .terms-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .terms-all {
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f4f4f4;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-label.all {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .terms-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .terms-item-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .terms-link {
+            color: #999;
+            text-decoration: underline;
+            font-size: 12px;
+        }
+
+        .sub-options {
+            margin-left: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        /* 제출 버튼 */
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: #5f0080;
+            color: white;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            background: #4d0066;
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <!-- 헤더 -->
+    <header>
+        <div class="header-top">
+            <div></div>
+            <div class="header-links">
+                <a href="#">회원가입</a>
+                <a href="#">로그인</a>
+                <a href="#">고객센터</a>
+            </div>
+        </div>
+        <div class="header-main">
+            <a href="#" class="logo">Kurly</a>
+            <div class="market-tabs">
+                <button class="active">마켓컬리</button>
+                <button>뷰티컬리</button>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="검색어를 입력해주세요">
+                <button>🔍</button>
+            </div>
+            <div class="header-icons">
+                <button class="icon-btn">📍</button>
+                <button class="icon-btn">❤️</button>
+                <button class="icon-btn">🛒</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 네비게이션 -->
+    <nav>
+        <div class="nav-container">
+            <a href="#">☰ 카테고리</a>
+            <a href="#">베스트</a>
+            <a href="#">단독</a>
+            <a href="#">세일</a>
+            <a href="#">패션</a>
+            <a href="#">리빙</a>
+            <a href="#">신상</a>
+            <a href="#">특가/혜택</a>
+            <a href="#">샛별·하루 배송안내</a>
+        </div>
+    </nav>
+
+    <!-- 메인 컨텐츠 -->
+    <main class="main-container">
+        <h1>회원가입</h1>
+        <p class="required-notice">* 필수입력사항</p>
+
+        <form id="signupForm">
+            <!-- 아이디 -->
+            <div class="form-group">
+                <label class="form-label">아이디<span class="required">*</span></label>
+                <input type="text" class="form-input" placeholder="아이디를 입력해주세요" required>
+            </div>
+
+            <!-- 비밀번호 -->
+            <div class="form-group">
+                <label class="form-label">비밀번호<span class="required">*</span></label>
+                <input type="password" class="form-input" placeholder="비밀번호를 입력해주세요" required>
+            </div>
+
+            <!-- 비밀번호 확인 -->
+            <div class="form-group">
+                <label class="form-label">비밀번호확인<span class="required">*</span></label>
+                <input type="password" class="form-input" placeholder="비밀번호를 한번 더 입력해주세요" required>
+            </div>
+
+            <!-- 이름 -->
+            <div class="form-group">
+                <label class="form-label">이름<span class="required">*</span></label>
+                <input type="text" class="form-input" placeholder="이름을 입력해 주세요" required>
+            </div>
+
+            <!-- 이메일 -->
+            <div class="form-group">
+                <label class="form-label">이메일<span class="required">*</span></label>
+                <div class="email-group">
+                    <input type="text" class="form-input" placeholder="예: marketkurly" required>
+                    <span>@</span>
+                    <select class="form-input" required>
+                        <option value="">선택하기</option>
+                        <option value="gmail.com">gmail.com</option>
+                        <option value="naver.com">naver.com</option>
+                        <option value="daum.net">daum.net</option>
+                        <option value="kakao.com">kakao.com</option>
+                        <option value="direct">직접입력</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 휴대폰 -->
+            <div class="form-group">
+                <label class="form-label">휴대폰<span class="required">*</span></label>
+                <div class="input-with-button">
+                    <input type="tel" class="form-input" placeholder="숫자만 입력해주세요." required>
+                    <button type="button">인증번호 받기</button>
+                </div>
+            </div>
+
+            <!-- 주소 -->
+            <div class="form-group">
+                <label class="form-label">주소<span class="required">*</span></label>
+                <button type="button" class="input-with-button" style="width: 100%; justify-content: center; padding: 12px;">
+                    🔍 주소 검색
+                </button>
+                <p class="help-text">배송지에 따라 상품 정보가 달라질 수 있습니다.</p>
+            </div>
+
+            <!-- 성별 -->
+            <div class="form-group">
+                <label class="form-label">성별</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="gender" value="male">
+                        <span>남자</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="gender" value="female">
+                        <span>여자</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="gender" value="none" checked>
+                        <span>선택안함</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 생년월일 -->
+            <div class="form-group">
+                <label class="form-label">생년월일</label>
+                <div class="birth-group">
+                    <input type="text" placeholder="YYYY" maxlength="4">
+                    <input type="text" placeholder="MM" maxlength="2">
+                    <input type="text" placeholder="DD" maxlength="2">
+                </div>
+            </div>
+
+            <!-- 추가입력 사항 -->
+            <div class="form-group">
+                <label class="form-label">추가입력 사항</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="additional" value="recommender">
+                        <span>친구초대 추천인 아이디</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="additional" value="none" checked>
+                        <span>참여안함</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 이용약관 동의 -->
+            <div class="terms-section">
+                <h3 class="terms-title">이용약관동의</h3>
+                
+                <div class="terms-all">
+                    <label class="checkbox-label all">
+                        <input type="checkbox" id="agreeAll">
+                        <span>전체 동의합니다.</span>
+                    </label>
+                    <p class="help-text">선택항목에 동의하지 않은 경우도 회원가입 및 일반적인 서비스를 이용할 수 있습니다.</p>
+                </div>
+
+                <div class="terms-item">
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="required-term" required>
+                        <span>이용약관 동의<span class="required">*</span></span>
+                    </label>
+                    <a href="#" class="terms-link">약관보기</a>
+                </div>
+
+                <div class="terms-item">
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="required-term" required>
+                        <span>개인정보 수집∙이용 동의<span class="required">*</span></span>
+                    </label>
+                    <a href="#" class="terms-link">약관보기</a>
+                </div>
+
+                <div class="terms-item">
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="optional-term">
+                        <span>마케팅 광고 활용을 위한 수집 및 이용 동의 (선택)</span>
+                    </label>
+                    <a href="#" class="terms-link">약관보기</a>
+                </div>
+
+                <div class="terms-item">
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="optional-term" id="eventAgree">
+                        <span>무료배송, 할인쿠폰 등 혜택/정보 수신 동의 (선택)</span>
+                    </label>
+                </div>
+
+                <div class="sub-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="event-sub">
+                        <span>SMS</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="event-sub">
+                        <span>이메일</span>
+                    </label>
+                </div>
+
+                <div class="terms-item" style="margin-top: 15px;">
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="required-term" required>
+                        <span>본인은 만 14세 이상입니다.<span class="required">*</span></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 가입하기 버튼 -->
+            <button type="submit" class="submit-btn">가입하기</button>
+        </form>
+    </main>
+
+    <script>
+        // 전체 동의 체크박스
+        document.getElementById('agreeAll').addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('.terms-section input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+        });
+
+        // 개별 체크박스 변경 시 전체 동의 상태 업데이트
+        const allCheckboxes = document.querySelectorAll('.terms-section input[type="checkbox"]:not(#agreeAll)');
+        allCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const allChecked = Array.from(allCheckboxes).every(cb => cb.checked);
+                document.getElementById('agreeAll').checked = allChecked;
+            });
+        });
+
+        // 혜택 수신 동의와 하위 옵션 연동
+        document.getElementById('eventAgree').addEventListener('change', function() {
+            const subOptions = document.querySelectorAll('.event-sub');
+            subOptions.forEach(option => {
+                option.checked = this.checked;
+            });
+        });
+
+        // 폼 제출
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('회원가입이 완료되었습니다!');
+        });
+    </script>
+</body>
+</html>
